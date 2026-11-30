@@ -57,14 +57,6 @@ Une file ne se parcourt pas comme une liste : on ne peut voir que le premier
 une file de stockage et la remettre en place après. C'est ce va-et-vient entre
 deux files qui fait tourner tout le jeu.
 
-## Qui a écrit quoi
-
-La classe `File` et le jeu en console (`ajout`, `vider`, `affich_seq`,
-`tour_de_jeu`, `jeu`) sont de moi. L'interface graphique (classe `AppliSimon` et
-ce qui la précède) et les sons ont été écrits par une IA (Claude) et reprennent
-la même logique de file. Le logo est dessiné par moi et mis en SVG par l'IA ;
-`icone.png` en est la version pour la fenêtre.
-
 ## Lancer
 
 ```bash
