@@ -1,5 +1,4 @@
 class File:
-
     def __init__(self):
         self.file = []
 
@@ -22,16 +21,12 @@ class File:
         if self.estvide():
             return File()
         
-        # 1. On retire le premier élément
         c = self.defiler()
         
-        # 2. On inverse le reste de la file récursivement
         e = self.inverse()
         
-        # 3. On remet l'élément dans self pour restaurer la file d'origine
         self.enfiler(c)
         
-        # 4. On ajoute l'élément à la file inversée
         e.enfiler(c)
         
         return e

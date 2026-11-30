@@ -4,7 +4,7 @@ import os
 import threading
 import time
 import tkinter as tk
-import winsound                  # module Windows, inclus dans Python
+import winsound
 
 
 def ajout(f):
@@ -82,30 +82,25 @@ def jeu():
             en_jeu = False
 
 
-# --- Interface graphique ----------------------------------------------------
-
 FOND, NOIR, BLANC, DOUX = "#eceff3", "#111111", "#ffffff", "#444a55"
 BLEU, ROUGE_TEXTE = "#1f6feb", "#b3261e"
 TITRE = ("Bahnschrift", 26, "bold")
 CORPS = ("Bahnschrift", 12)
 GRAS = ("Bahnschrift", 12, "bold")
-# couleur : (normale, allumée, touche du clavier) ; même touches que saisie_joueur
 PAVES = {"bleu": ("#1f6feb", "#a6c8ff", "b"), "rouge": ("#e5352b", "#ffb0aa", "r"),
          "jaune": ("#f5c400", "#fff3a0", "j"), "vert": ("#1e9e55", "#9debbd", "v")}
-SONS = {"vert": 415, "rouge": 310, "jaune": 252, "bleu": 209}   # hertz, une note par couleur
-SON_DEFAITE = (110, 700)                                         # hertz, millisecondes
+SONS = {"vert": 415, "rouge": 310, "jaune": 252, "bleu": 209}
+SON_DEFAITE = (110, 700)
 
 
 def jouer_son(frequence, duree):
-    # Beep bloque jusqu'à la fin de la note : joué à part pour ne pas figer la fenêtre
     threading.Thread(target=winsound.Beep, args=(frequence, duree), daemon=True).start()
 
 
 def mettre_icone(fenetre):
-    """Icône de la fenêtre : icone.png à côté du programme, ignorée si elle manque."""
     chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icone.png")
     if os.path.exists(chemin):
-        fenetre.icone = tk.PhotoImage(file=chemin)      # garder une référence, sinon l'image disparaît
+        fenetre.icone = tk.PhotoImage(file=chemin)
         fenetre.iconphoto(True, fenetre.icone)
 
 
@@ -116,8 +111,6 @@ def rectangle_arrondi(canvas, x1, y1, x2, y2, r, **options):
 
 
 class Bouton(tk.Canvas):
-    """Bouton dessiné : ombre pleine, s'enfonce au clic, marche au clavier."""
-
     def __init__(self, parent, texte, commande, plein=False, largeur=130):
         super().__init__(parent, width=largeur + 6, height=50, bg=parent["bg"],
                          highlightthickness=0, takefocus=1, cursor="hand2")
@@ -157,12 +150,11 @@ class Bouton(tk.Canvas):
 
 
 class AppliSimon:
-
     def __init__(self):
         self.f = File()
         self.stock = File()
         self.score = 0
-        self.partie = 0               # change à chaque partie : coupe l'ancienne séquence
+        self.partie = 0
         self.a_vous = False
         fen = self.fenetre = tk.Tk()
         fen.title("Simon")
@@ -218,7 +210,7 @@ class AppliSimon:
             return
         self.a_vous = False
         ajout(self.f)
-        sequence = []                 # relecture de la file sans la perdre, comme affich_seq
+        sequence = []
         while not self.f.estvide():
             c = self.f.defiler()
             sequence.append(c)
@@ -247,14 +239,14 @@ class AppliSimon:
     def appui(self, nom):
         if not self.a_vous:
             return
-        self.allumer(nom, 420)        # même durée que quand la suite est montrée
+        self.allumer(nom, 420)
         attendu = self.f.defiler()
         if nom != attendu:
             vider(self.f)
             vider(self.stock)
             self.a_vous = False
             self.message(f"Perdu, c'était {attendu}. Score final : {self.score}", erreur=True)
-            self.fenetre.after(440, jouer_son, *SON_DEFAITE)   # après la note du pavé appuyé
+            self.fenetre.after(440, jouer_son, *SON_DEFAITE)
             return
         self.stock.enfiler(attendu)
         self.faits += 1
