@@ -92,6 +92,12 @@ GRAS = ("Bahnschrift", 12, "bold")
 PAVES = {"bleu": ("#1f6feb", "#a6c8ff", "b"), "rouge": ("#e5352b", "#ffb0aa", "r"),
          "jaune": ("#f5c400", "#fff3a0", "j"), "vert": ("#1e9e55", "#9debbd", "v")}
 SONS = {"vert": 415, "rouge": 310, "jaune": 252, "bleu": 209}   # hertz, une note par couleur
+SON_DEFAITE = (110, 700)                                         # hertz, millisecondes
+
+
+def jouer_son(frequence, duree):
+    # Beep bloque jusqu'à la fin de la note : joué à part pour ne pas figer la fenêtre
+    threading.Thread(target=winsound.Beep, args=(frequence, duree), daemon=True).start()
 
 
 def rectangle_arrondi(canvas, x1, y1, x2, y2, r, **options):
@@ -186,8 +192,7 @@ class AppliSimon:
     def allumer(self, nom, duree):
         normale, allumee, _ = PAVES[nom]
         self.paves.itemconfig(nom + "_face", fill=allumee)
-        # Beep bloque jusqu'à la fin de la note : joué à part pour ne pas figer la fenêtre
-        threading.Thread(target=winsound.Beep, args=(SONS[nom], duree), daemon=True).start()
+        jouer_son(SONS[nom], duree)
         self.fenetre.after(duree, lambda: self.paves.itemconfig(nom + "_face", fill=normale))
 
     def nouvelle_partie(self):
@@ -239,6 +244,7 @@ class AppliSimon:
             vider(self.stock)
             self.a_vous = False
             self.message(f"Perdu, c'était {attendu}. Score final : {self.score}", erreur=True)
+            self.fenetre.after(180, jouer_son, *SON_DEFAITE)   # après la note du pavé appuyé
             return
         self.stock.enfiler(attendu)
         self.faits += 1
