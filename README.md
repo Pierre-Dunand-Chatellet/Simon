@@ -1,3 +1,5 @@
+<img src="logo.svg" width="96" alt="Logo : un disque à quatre pavés B, R, J, V">
+
 # Simon
 
 ![Aperçu du projet](apercu.png)
@@ -34,12 +36,19 @@ regarde jamais à l'intérieur de la liste.
 
 - **Nouvelle partie** lance une suite d'une couleur.
 - Regardez les pavés s'allumer, chacun avec sa note : vert (aigu), rouge,
-  jaune, bleu (grave).
+  jaune, bleu (grave). Quand vous jouez, la note dure aussi longtemps que
+  quand la suite est montrée.
 - Rejouez la suite en cliquant sur les pavés, ou au clavier avec **B**, **R**,
   **J**, **V**. La ligne sous les pavés compte où vous en êtes (« À vous : 2 sur
   4 »).
 - Une erreur : un son grave, la bonne couleur est indiquée et le score final
   s'affiche.
+
+## Captures
+
+| Au lancement | Une défaite |
+| --- | --- |
+| ![Au lancement](captures/depart.png) | ![Défaite](captures/perdu.png) |
 
 ## Ce que j'ai appris
 
@@ -53,7 +62,8 @@ deux files qui fait tourner tout le jeu.
 La classe `File` et le jeu en console (`ajout`, `vider`, `affich_seq`,
 `tour_de_jeu`, `jeu`) sont de moi. L'interface graphique (classe `AppliSimon` et
 ce qui la précède) et les sons ont été écrits par une IA (Claude) et reprennent
-la même logique de file.
+la même logique de file. Le logo est dessiné par moi et mis en SVG par l'IA ;
+`icone.png` en est la version pour la fenêtre.
 
 ## Lancer
 
@@ -61,7 +71,8 @@ la même logique de file.
 python simon.py
 ```
 
-`file.py` doit rester dans le même dossier. Tkinter est fourni avec Python.
+`file.py` doit rester dans le même dossier, et `icone.png` aussi pour l'icône
+de la fenêtre. Tkinter est fourni avec Python.
 Windows seulement : le son passe par `winsound` et l'interface utilise la police
 Bahnschrift.
 

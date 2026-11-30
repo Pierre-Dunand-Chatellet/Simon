@@ -1,5 +1,6 @@
 from file import *
 from random import randint
+import os
 import threading
 import time
 import tkinter as tk
@@ -100,6 +101,14 @@ def jouer_son(frequence, duree):
     threading.Thread(target=winsound.Beep, args=(frequence, duree), daemon=True).start()
 
 
+def mettre_icone(fenetre):
+    """Icône de la fenêtre : icone.png à côté du programme, ignorée si elle manque."""
+    chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icone.png")
+    if os.path.exists(chemin):
+        fenetre.icone = tk.PhotoImage(file=chemin)      # garder une référence, sinon l'image disparaît
+        fenetre.iconphoto(True, fenetre.icone)
+
+
 def rectangle_arrondi(canvas, x1, y1, x2, y2, r, **options):
     points = [x1+r, y1, x2-r, y1, x2, y1, x2, y1+r, x2, y2-r, x2, y2,
               x2-r, y2, x1+r, y2, x1, y2, x1, y2-r, x1, y1+r, x1, y1]
@@ -157,6 +166,7 @@ class AppliSimon:
         self.a_vous = False
         fen = self.fenetre = tk.Tk()
         fen.title("Simon")
+        mettre_icone(fen)
         fen.configure(bg=FOND, padx=28, pady=20)
         fen.resizable(False, False)
 
@@ -237,14 +247,14 @@ class AppliSimon:
     def appui(self, nom):
         if not self.a_vous:
             return
-        self.allumer(nom, 160)
+        self.allumer(nom, 420)        # même durée que quand la suite est montrée
         attendu = self.f.defiler()
         if nom != attendu:
             vider(self.f)
             vider(self.stock)
             self.a_vous = False
             self.message(f"Perdu, c'était {attendu}. Score final : {self.score}", erreur=True)
-            self.fenetre.after(180, jouer_son, *SON_DEFAITE)   # après la note du pavé appuyé
+            self.fenetre.after(440, jouer_son, *SON_DEFAITE)   # après la note du pavé appuyé
             return
         self.stock.enfiler(attendu)
         self.faits += 1

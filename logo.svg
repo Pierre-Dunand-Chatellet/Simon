@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Logo Simon">
+<title>Logo Simon</title>
+<defs><clipPath id="disque"><circle cx="61" cy="61" r="50"/></clipPath></defs>
+<circle cx="66" cy="66" r="56" fill="#111111"/>
+<circle cx="61" cy="61" r="56" fill="#111111"/>
+<rect x="-19" y="-19" width="76" height="69" rx="14" fill="#1f6feb" clip-path="url(#disque)"/>
+<text x="35" y="37" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="17" fill="#111111">B</text>
+<rect x="65" y="-19" width="76" height="69" rx="14" fill="#e5352b" clip-path="url(#disque)"/>
+<text x="87" y="37" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="17" fill="#111111">R</text>
+<rect x="-19" y="72" width="76" height="69" rx="14" fill="#f5c400" clip-path="url(#disque)"/>
+<text x="35" y="91" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="17" fill="#111111">J</text>
+<rect x="65" y="72" width="76" height="69" rx="14" fill="#1e9e55" clip-path="url(#disque)"/>
+<text x="87" y="91" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="17" fill="#111111">V</text>
+<text x="61" y="65.5" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="13" fill="#ffffff">Simon</text>
+</svg>
